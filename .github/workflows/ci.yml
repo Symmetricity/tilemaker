@@ -262,7 +262,7 @@ jobs:
     - name: Restore PBF fixture cache
       id: pbf-cache
       if: ${{ steps.metadata.outputs.metadata-available == 'true' }}
-      uses: actions/cache@v5
+      uses: actions/cache@v6
       with:
         path: ${{ env.AREA }}.osm.pbf
         key: geofabrik-${{ env.AREA }}-${{ steps.metadata.outputs.cache-key }}
@@ -362,7 +362,7 @@ jobs:
         "image-version=$imageVersion" >> $env:GITHUB_OUTPUT
 
     - name: Enable vcpkg binary cache
-      uses: actions/cache@v5
+      uses: actions/cache@v6
       with:
         path: ${{ github.workspace }}\vcpkg-binary-cache
         key: vcpkg-binary-${{ runner.os }}-${{ steps.runner-image.outputs.image-os }}-${{ steps.runner-image.outputs.image-version }}-x64-windows-static-md-${{ hashFiles('vcpkg.json', 'vcpkg-configuration.json') }}
@@ -480,14 +480,14 @@ jobs:
         sudo apt-get install -y ccache
 
     - name: Enable ccache
-      uses: actions/cache@v5
+      uses: actions/cache@v6
       with:
         path: ${{ env.CCACHE_DIR }}
         key: ccache-${{ runner.os }}-${{ steps.runner-image.outputs.image-os }}-${{ steps.runner-image.outputs.image-version }}-${{ matrix.triplet }}-${{ hashFiles('CMakeLists.txt', 'include/**', 'src/**') }}
         restore-keys: ccache-${{ runner.os }}-${{ steps.runner-image.outputs.image-os }}-${{ steps.runner-image.outputs.image-version }}-${{ matrix.triplet }}-
 
     - name: Enable vcpkg binary cache
-      uses: actions/cache@v5
+      uses: actions/cache@v6
       with:
         path: ${{ github.workspace }}/vcpkg-binary-cache
         key: vcpkg-binary-${{ runner.os }}-${{ steps.runner-image.outputs.image-os }}-${{ steps.runner-image.outputs.image-version }}-${{ matrix.triplet }}-${{ hashFiles('vcpkg.json', 'vcpkg-configuration.json') }}
@@ -605,7 +605,7 @@ jobs:
         brew install boost ccache lua shapelib rapidjson
 
     - name: Enable ccache
-      uses: actions/cache@v5
+      uses: actions/cache@v6
       with:
         path: ${{ env.CCACHE_DIR }}
         key: ccache-${{ runner.os }}-${{ matrix.os }}-makefile-${{ hashFiles('Makefile', 'include/**', 'src/**', 'test/**') }}
